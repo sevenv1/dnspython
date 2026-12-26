@@ -6,6 +6,11 @@ What's New in dnspython
 2.10.0 (in development)
 -----------------------
 
+* ``dns.message.from_wire()`` no longer raises ``dns.message.BadEDNS`` when
+  parsing an EDNS message with ``origin=dns.name.root`` (e.g. a relativized
+  zone transfer of the root zone), and keeps the OPT RRset's owner name as
+  ``dns.name.root``.
+
 * ``dns.resolver.Resolver.use_tsig()`` without a *keyname* now signs queries
   with the first key in the keyring, or the ``dns.tsig.Key`` given, as
   documented.  Queries were sent unsigned.
