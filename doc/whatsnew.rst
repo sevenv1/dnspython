@@ -10,6 +10,25 @@ What's New in dnspython
   ``fec0:0:0:ffff::1`` to ``::3`` placeholder addresses as nameservers, and
   accepts a DNS suffix with a leading dot, as the other methods do.
 
+* The resolver no longer tries a name twice if the search list contains the root,
+  e.g. ``search .`` in ``/etc/resolv.conf``, or repeats a domain.
+
+* The immutable rdatasets and nodes returned by zone transactions and
+  versioned zones can now be pickled and deep-copied.
+
+* ``dns.message.from_wire()`` no longer raises ``dns.message.BadEDNS`` when
+  parsing an EDNS message with ``origin=dns.name.root`` (e.g. a relativized
+  zone transfer of the root zone), and keeps the OPT RRset's owner name as
+  ``dns.name.root``.
+
+* ``dns.resolver.Resolver.use_tsig()`` without a *keyname* now signs queries
+  with the first key in the keyring, or the ``dns.tsig.Key`` given, as
+  documented.  Queries were sent unsigned.
+
+* An IXFR over UDP whose response has the TC bit set now falls back to TCP, or
+  raises ``dns.xfr.UseTCP`` with ``UDPMode.ONLY``, as RFC 2181 section 9 says it
+  should.
+
 * The NSEC record ``dns.dnssec.sign_zone()`` creates at a delegation no longer
   lists the types of glue records, as RFC 4035 section 2.3 requires.
 
@@ -87,6 +106,11 @@ What's New in dnspython
 * ``dns.resolver.Resolver.resolve()`` and
   ``dns.asyncresolver.Resolver.resolve()`` no longer sleep past the lifetime
   between passes over the nameservers.
+
+* ``dns.resolver.Resolver.resolve_name()`` and
+  ``dns.asyncresolver.Resolver.resolve_name()`` no longer limit the lookup of
+  each address family to the timeout for a single nameserver, so they can now
+  try the next nameserver when one does not respond.
 
 * ``dns.zone.Zone.to_file()`` and ``dns.zone.Zone.to_text()`` now end every
   line with *nl*.
@@ -239,7 +263,8 @@ What's New in dnspython
   satisfy a type checker.
 
 * ``dns.query.https()`` now accounts for the ``Age`` response header when it
-  sets the TTL of a response.  ``dns.asyncquery.https()`` does the same.
+  sets the TTL of a response, including over HTTP/3.
+  ``dns.asyncquery.https()`` does the same.
 
 2.9.2
 -----
