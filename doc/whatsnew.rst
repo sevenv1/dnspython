@@ -6,6 +6,10 @@ What's New in dnspython
 2.10.0 (in development)
 -----------------------
 
+* The ``getaddrinfo()`` installed by
+  ``dns.resolver.override_system_resolver()`` now accepts a host given as
+  ``bytes``, as the system's ``getaddrinfo()`` does.
+
 * On Windows, the ``Win32`` configuration method no longer returns the
   ``fec0:0:0:ffff::1`` to ``::3`` placeholder addresses as nameservers, and
   accepts a DNS suffix with a leading dot, as the other methods do.
