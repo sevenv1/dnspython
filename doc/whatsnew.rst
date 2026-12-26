@@ -6,6 +6,10 @@ What's New in dnspython
 2.10.0 (in development)
 -----------------------
 
+* ``dns.resolver.Resolver.use_tsig()`` without a *keyname* now signs queries
+  with the first key in the keyring, or the ``dns.tsig.Key`` given, as
+  documented.  Queries were sent unsigned.
+
 * An IXFR over UDP whose response has the TC bit set now falls back to TCP, or
   raises ``dns.xfr.UseTCP`` with ``UDPMode.ONLY``, as RFC 2181 section 9 says it
   should.
