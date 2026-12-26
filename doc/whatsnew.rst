@@ -6,6 +6,9 @@ What's New in dnspython
 2.10.0 (in development)
 -----------------------
 
+* The resolver no longer tries a name twice if the search list contains the root,
+  e.g. ``search .`` in ``/etc/resolv.conf``, or repeats a domain.
+
 * The immutable rdatasets and nodes returned by zone transactions and
   versioned zones can now be pickled and deep-copied.
 
