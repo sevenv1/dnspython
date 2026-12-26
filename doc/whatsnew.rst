@@ -6,6 +6,9 @@ What's New in dnspython
 2.10.0 (in development)
 -----------------------
 
+* The immutable rdatasets and nodes returned by zone transactions and
+  versioned zones can now be pickled and deep-copied.
+
 * ``dns.message.from_wire()`` no longer raises ``dns.message.BadEDNS`` when
   parsing an EDNS message with ``origin=dns.name.root`` (e.g. a relativized
   zone transfer of the root zone), and keeps the OPT RRset's owner name as
